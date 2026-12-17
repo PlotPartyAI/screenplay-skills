@@ -1,0 +1,12 @@
+{
+  "name": "plotparty",
+  "owner": { "name": "PlotParty", "url": "https://plotparty.ai" },
+  "plugins": [
+    {
+      "name": "screenplay-skills",
+      "source": "./",
+      "description": "Write and break down screenplays for AI video: microdrama scripts, shot lists and per-shot video prompts.",
+      "version": "1.0.0"
+    }
+  ]
+}
