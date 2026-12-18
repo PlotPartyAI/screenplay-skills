@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "plotparty": {
+      "type": "http",
+      "url": "https://plotparty.ai/mcp"
+    }
+  }
+}

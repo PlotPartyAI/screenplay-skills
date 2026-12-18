@@ -1,9 +1,9 @@
 {
   "name": "screenplay-skills",
   "version": "1.0.0",
-  "description": "Write and break down screenplays for AI video: microdrama scripts, series bibles, shot lists and per-shot video prompts. By PlotParty.",
+  "description": "Write and break down screenplays for AI video: microdrama scripts, series bibles, shot lists and per-shot video prompts. By Plot Party.",
   "author": {
-    "name": "PlotParty",
+    "name": "Plot Party",
     "url": "https://plotparty.ai"
   },
   "homepage": "https://plotparty.ai",

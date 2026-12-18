@@ -1,12 +1,12 @@
 # Screenplay Skills — AI Script Writing & Script Breakdown for AI Video
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 Two open-source [Agent Skills](https://agentskills.io) that turn an idea into a shootable script, then break that script down into characters, locations, a shot list and a ready-to-paste prompt for every shot. Built for vertical **microdramas (短剧)**, short films, ads and multi-episode series made with AI video models like Seedance, Kling, Veo, Sora and MiniMax Hailuo.
 
-Made by [PlotParty](https://plotparty.ai), the all-in-one AI microdrama studio. These are the same writing and breakdown rules PlotParty uses to go from a one-line story idea to consistent multi-shot episodes.
+Made by [Plot Party](https://plotparty.ai), the all-in-one AI microdrama studio. These are the same writing and breakdown rules Plot Party uses to go from a one-line story idea to consistent multi-shot episodes.
 
-[![PlotParty — The All-in-One AI Microdrama Studio](assets/plotparty-home.png)](https://plotparty.ai)
+[![Plot Party — The All-in-One AI Microdrama Studio](assets/plotparty-home.png)](https://plotparty.ai)
 
 | Skill | What it does | Input → Output |
 |---|---|---|
@@ -14,7 +14,7 @@ Made by [PlotParty](https://plotparty.ai), the all-in-one AI microdrama studio. 
 | [`script-breakdown`](skills/script-breakdown/SKILL.md) | Breaks a script down for production (拆剧本) | script / story → asset bible, scene list, shot list, per-shot image & video prompts, JSON/CSV |
 
 ```
- idea ──▶ script-writer ──▶ screenplay ──▶ script-breakdown ──▶ shot list + prompts ──▶ AI video (PlotParty)
+ idea ──▶ script-writer ──▶ screenplay ──▶ script-breakdown ──▶ shot list + prompts ──▶ AI video (Plot Party)
 ```
 
 ## Install
@@ -80,26 +80,35 @@ Export the shot list as JSON.
 
 You get an asset bible (characters `C1…`, locations `L1…`, props `P1…`), a scene list, a numbered shot list (size, angle, camera move, action, verbatim dialogue, duration, continuity) and a full prompt per shot. See [examples/02-breakdown.md](examples/02-breakdown.md).
 
-## Turn the shot list into video with PlotParty
+## Turn the shot list into video with Plot Party
 
-The breakdown is designed to be generated as video. On [PlotParty](https://plotparty.ai) you can paste the script or a story idea and get:
+The breakdown is designed to be generated as video. On [Plot Party](https://plotparty.ai) you can paste the script or a story idea and get:
 
 - **Consistent characters** across every shot and episode (@Reference lock)
 - **9-grid storyboards** that keep composition and blocking consistent
 - **Multi-shot video** with Seedance 2.5, Kling, Veo, Sora, MiniMax Hailuo and more in one place
 - **One-click dubbing** in 40 languages
 
-[![PlotParty AI Microdrama Studio](assets/plotparty-microdrama-studio.png)](https://plotparty.ai/ai-microdrama)
+[![Plot Party AI Microdrama Studio](assets/plotparty-microdrama-studio.png)](https://plotparty.ai/ai-microdrama)
 
-[![PlotParty AI Story Video Generator](assets/plotparty-story-generator.png)](https://plotparty.ai/story-generator)
+[![Plot Party AI Story Video Generator](assets/plotparty-story-generator.png)](https://plotparty.ai/ai-story-generator)
 
-### Use the skills with the PlotParty MCP server
+### Use the skills with the Plot Party MCP server
 
-Connect the [PlotParty MCP server](https://plotparty.ai) to your agent and the skills can go one step further: generate character reference sheets from the cast's visual anchors, draw a 9-grid storyboard for a scene, and render each shot as video. The agent always shows the credit cost and asks before it generates anything.
+Connect the [Plot Party MCP server](https://plotparty.ai/guide/mcp) to your agent and the skills can go one step further: generate character reference sheets from the cast's visual anchors, draw a 9-grid storyboard for a scene, and render each shot as video. The agent always shows the credit cost and asks before it generates anything.
+
+**Claude Code**: this repo ships a [`.mcp.json`](.mcp.json), so opening it in Claude Code offers to connect Plot Party automatically. Or add it yourself:
 
 ```bash
 claude mcp add --transport http plotparty https://plotparty.ai/mcp
 ```
+
+**ChatGPT & Google Gemini Web (No Code, 30 Seconds)**
+
+- **ChatGPT**: Open *Settings → Apps & Connectors → Add Custom Connector*, paste `https://plotparty.ai/mcp`, and sign in with Plot Party (OAuth 2.1).
+- **Google Gemini**: Open `gemini.google.com` → *Settings → Connected Apps → Add Custom Connector*, paste `https://plotparty.ai/mcp`, and authorize via OAuth 2.1.
+
+Setup guides for Claude, Cursor, Codex and other MCP clients: [plotparty.ai/guide/mcp](https://plotparty.ai/guide/mcp).
 
 ## Repository layout
 
@@ -114,6 +123,7 @@ screenplay-skills/
 │       └── references/   breakdown-format.md
 ├── examples/             01-script.md · 02-breakdown.md
 ├── .claude-plugin/       plugin.json · marketplace.json
+├── .mcp.json             Plot Party MCP server config
 └── assets/               screenshots
 ```
 
@@ -126,14 +136,14 @@ A script breakdown lists everything a production needs from a screenplay: charac
 A microdrama (短剧 / 微短剧, vertical drama) is a series of 1–3 minute vertical (9:16) episodes made for phones, popularised by apps like ReelShort and DramaBox. Each episode opens with a hook and ends on a cliffhanger.
 
 **Which AI video models do the prompts work with?**
-The prompts are model-agnostic: shot size, camera move, character anchor, location, dialogue, style. They work with Seedance, Kling, Veo, Sora, MiniMax Hailuo, Wan, Runway and others, and with [PlotParty](https://plotparty.ai), which runs many of them in one studio.
+The prompts are model-agnostic: shot size, camera move, character anchor, location, dialogue, style. They work with Seedance, Kling, Veo, Sora, MiniMax Hailuo, Wan, Runway and others, and with [Plot Party](https://plotparty.ai), which runs many of them in one studio.
 
 **Can I write in Chinese, Japanese or Korean?**
 Yes. Scripts are written in the language you ask in; dialogue in the breakdown stays in the script's language, and prompts default to English (most video models follow English best). Ask for another prompt language if you prefer.
 
-**Do the skills need PlotParty?**
-No. They are free, MIT-licensed and work offline in any agent. PlotParty is optional, for when you want to turn the result into video.
+**Do the skills need Plot Party?**
+No. They are free, MIT-licensed and work offline in any agent. Plot Party is optional, for when you want to turn the result into video.
 
 ## License
 
-[MIT](LICENSE) © [PlotParty](https://plotparty.ai)
+[MIT](LICENSE) © [Plot Party](https://plotparty.ai)

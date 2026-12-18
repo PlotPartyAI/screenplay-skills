@@ -1,6 +1,6 @@
 {
   "name": "plotparty",
-  "owner": { "name": "PlotParty", "url": "https://plotparty.ai" },
+  "owner": { "name": "Plot Party", "url": "https://plotparty.ai" },
   "plugins": [
     {
       "name": "screenplay-skills",
